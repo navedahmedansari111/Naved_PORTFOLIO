@@ -1,0 +1,36 @@
+{
+  "name": "naved-ansari-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c cyan,green \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "vite --host 127.0.0.1",
+    "dev:web:mobile": "vite --host 0.0.0.0 --port 5174 --bypass-lock",
+    "dev:mobile": "concurrently -k -n web,api -c cyan,green \"npm:dev:web:mobile\" \"npm:dev:api\"",
+    "dev:api": "node server/src/index.js",
+    "build": "vite build",
+    "start": "node server/src/index.js",
+    "pretest": "npm run build",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "mongodb": "^7.10.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.3.0",
+    "vite": "^8.4.2"
+  }
+}
