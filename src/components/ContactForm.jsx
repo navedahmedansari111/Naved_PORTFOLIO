@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { portfolio } from "../data/portfolio.js";
 
 const initialForm = { name: "", email: "", message: "", website: "" };
@@ -12,6 +12,8 @@ function createMailtoLink({ name, email, message }) {
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState(initialStatus);
+  const submissionInFlight = useRef(false);
+  const isSending = status.kind === "sending";
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -21,8 +23,11 @@ export default function ContactForm() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (submissionInFlight.current) return;
+
+    submissionInFlight.current = true;
     const fallbackMailto = createMailtoLink(form);
-    setStatus({ kind: "sending", message: "Sending your note…", mailto: "" });
+    setStatus({ kind: "sending", message: "Sending your message...", mailto: "" });
 
     try {
       const response = await fetch("/api/contact", {
@@ -54,15 +59,18 @@ export default function ContactForm() {
         message: "The contact service could not be reached. Please try again or use the email link.",
         mailto: fallbackMailto,
       });
+    } finally {
+      submissionInFlight.current = false;
     }
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form aria-busy={isSending} className="contact-form" onSubmit={handleSubmit}>
       <label>
         <span>Your name</span>
         <input
           autoComplete="name"
+          disabled={isSending}
           maxLength={80}
           minLength={2}
           name="name"
@@ -76,6 +84,7 @@ export default function ContactForm() {
         <span>Email address</span>
         <input
           autoComplete="email"
+          disabled={isSending}
           maxLength={254}
           name="email"
           onChange={updateField}
@@ -88,6 +97,7 @@ export default function ContactForm() {
       <label>
         <span>Your message</span>
         <textarea
+          disabled={isSending}
           maxLength={2000}
           minLength={10}
           name="message"
@@ -109,15 +119,28 @@ export default function ContactForm() {
           value={form.website}
         />
       </div>
-      <button className="button button-primary contact-submit" disabled={status.kind === "sending"} type="submit">
-        {status.kind === "sending" ? "Sending…" : "Send message"}
+      <button
+        aria-describedby="contact-form-status"
+        className="button button-primary contact-submit"
+        disabled={isSending}
+        type="submit"
+      >
+        {isSending && <span aria-hidden="true" className="contact-submit-spinner" />}
+        {isSending ? "Sending..." : "Send message"}
       </button>
-      <p className={`contact-form-status is-${status.kind}`} aria-live="polite" role="status">
-        {status.message}
-        {status.mailto && (
-          <> <a href={status.mailto}>Open your email app</a></>
+      <div className="contact-form-feedback">
+        {isSending && (
+          <div aria-label="Sending message" aria-valuetext="In progress" className="contact-form-progress" role="progressbar">
+            <span />
+          </div>
         )}
-      </p>
+        <p className={`contact-form-status is-${status.kind}`} id="contact-form-status" aria-live="polite" role="status">
+          {status.message}
+          {status.mailto && (
+            <> <a href={status.mailto}>Open your email app</a></>
+          )}
+        </p>
+      </div>
     </form>
   );
 }
