@@ -11,7 +11,7 @@ export const portfolio = {
   intro:
     "I build custom websites, React and MERN web apps, and business software that is useful to people and easy to maintain. From the interface to the API and database, I keep the work clear and practical.",
   summary:
-    "Full Stack MERN Developer with experience at Saify Technology. I build scalable web applications and translate client requirements into practical software, drawing on communication and sales support experience to understand business needs.",
+    "Full Stack MERN Developer with experience at Saify Technologies. I build scalable web applications and translate client requirements into practical software, drawing on communication and sales support experience to understand business needs.",
   skills: [
     {
       label: "Frontend",
@@ -23,7 +23,7 @@ export const portfolio = {
     },
     {
       label: "Tools",
-      items: ["GitHub", "Postman", "Notify", "Cursor AI", "Canva", "Adobe"],
+      items: ["GitHub", "Postman", "Netlify", "Cursor AI", "Canva", "Adobe"],
     },
   ],
   experience: [
@@ -76,7 +76,7 @@ export const portfolio = {
     },
     {
       number: "03",
-      title: "Daily Hajri Webapp",
+      title: "Daily Hajri Web App",
       kind: "Web app",
       description:
         "A daily attendance web app with a front end developed from scratch.",
