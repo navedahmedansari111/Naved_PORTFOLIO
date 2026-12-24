@@ -1,5 +1,7 @@
 # Naved Ahmed Ansari — Portfolio
 
+[![Build](https://github.com/navedahmedansari111/Naved_PORTFOLIO/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/navedahmedansari111/Naved_PORTFOLIO/actions/workflows/build.yml)
+
 A portfolio built with React, Vite, Tailwind CSS, Express, and MongoDB. Contact form submissions are stored in MongoDB when `MONGODB_URI` is configured. Visitors can also call directly or start a WhatsApp chat with a prefilled message.
 
 The page is assembled from focused sections in `src/sections/`, with profile and project content in `src/data/portfolio.js`. Set `VITE_SITE_URL` to the deployed site's root URL before building to generate its canonical metadata, structured data, and sitemap. On Vercel, the build can use the project's production domain automatically when system environment variables are enabled.
