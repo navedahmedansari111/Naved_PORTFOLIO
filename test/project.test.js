@@ -29,7 +29,8 @@ test("frontend renders the contact links and accessible social icons", async () 
     assert.match(markup, /href="https:\/\/wa\.me\/919691298106\?/);
     assert.match(markup, /href="https:\/\/www\.linkedin\.com\/in\/naved-ahmed-ansari\/"/);
     assert.match(markup, /href="https:\/\/github\.com\/navedahmedansari111"/);
-    assert.match(markup, /aria-label="Abstract monogram artwork for Naved Ahmed Ansari"/);
+    assert.match(markup, /src="\/heropic\.jpeg"/);
+    assert.match(markup, /alt="Illustration of Naved Ahmed Ansari coding at a desk with dual monitors"/);
     assert.match(markup, /class="ticker" aria-hidden="true"/);
     assert.match(markup, /<form class="contact-form">/);
     assert.match(markup, /name="message"/);

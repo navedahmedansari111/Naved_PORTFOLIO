@@ -18,21 +18,17 @@ export default function HeroSection() {
         <div className="hero-footnote"><span>01</span> Design-minded development, from first screen to API.</div>
       </div>
 
-      <div className="hero-art" data-reveal role="img" aria-label="Abstract monogram artwork for Naved Ahmed Ansari">
-        <div className="hero-art-top"><span>PORTFOLIO · 2026</span><span>IN / MP</span></div>
-        <div className="orbit orbit-outer" />
-        <div className="orbit orbit-middle" />
-        <div className="orbit orbit-inner" />
-        <span className="orbit-point orbit-point-one" />
-        <span className="orbit-point orbit-point-two" />
-        <div className="hero-monogram"><span>N</span><i>A</i></div>
-        <div className="hero-art-caption">
-          <span className="caption-rule" />
-          <div><strong>Make it useful.</strong><small>Then make it last.</small></div>
-          <span className="caption-mark">✳</span>
-        </div>
-        <span className="hero-serial">NA — 01</span>
-      </div>
+      <figure className="hero-art" data-reveal>
+        <img
+          className="hero-image"
+          src="/heropic.jpeg"
+          alt="Illustration of Naved Ahmed Ansari coding at a desk with dual monitors"
+          width="1600"
+          height="1600"
+          decoding="async"
+          fetchPriority="high"
+        />
+      </figure>
 
       <a className="scroll-cue" href="#about"><span className="scroll-line" />Scroll to explore</a>
     </section>

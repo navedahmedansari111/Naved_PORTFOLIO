@@ -143,25 +143,8 @@ h1 em, h2 em { color: var(--clay); font-family: Georgia, "Times New Roman", seri
 .hero-footnote { display: flex; align-items: center; gap: 13px; margin-top: 57px; color: var(--muted); font-size: 10px; letter-spacing: 0.055em; }
 .hero-footnote span { color: var(--clay); font-family: Georgia, serif; font-size: 16px; font-style: italic; }
 
-.hero-art { position: relative; display: grid; width: 100%; max-width: 470px; aspect-ratio: 0.89; justify-self: end; place-items: center; overflow: hidden; border: 1px solid var(--line); background: var(--moss); isolation: isolate; }
-.hero-art::before { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(145deg, transparent 48%, color-mix(in srgb, var(--paper) 35%, transparent) 48.2%, transparent 48.6%), linear-gradient(35deg, transparent 58%, color-mix(in srgb, var(--ink) 9%, transparent) 58.2%, transparent 58.6%); opacity: 0.8; }
-.hero-art-top { position: absolute; top: 20px; right: 22px; left: 22px; display: flex; justify-content: space-between; color: var(--ink-soft); font-size: 8px; font-weight: 700; letter-spacing: 0.15em; }
-.orbit { position: absolute; left: 50%; top: 47%; border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent); border-radius: 50%; transform: translate(-50%, -50%); }
-.orbit-outer { width: 82%; aspect-ratio: 1; }
-.orbit-middle { width: 62%; aspect-ratio: 1; border-style: dashed; opacity: 0.7; }
-.orbit-inner { width: 43%; aspect-ratio: 1; border-color: color-mix(in srgb, var(--ink) 55%, transparent); }
-.hero-monogram { position: relative; display: grid; width: 148px; height: 148px; place-items: center; border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent); border-radius: 50%; color: var(--paper); background: var(--ink); box-shadow: 0 20px 60px rgba(23, 61, 53, 0.18); font-family: Georgia, serif; font-size: 78px; letter-spacing: -0.12em; }
-.hero-monogram i { margin-left: -12px; color: var(--sun); font-size: 62px; font-style: italic; }
-.orbit-point { position: absolute; width: 11px; height: 11px; border: 2px solid var(--moss); border-radius: 50%; background: var(--clay); }
-.orbit-point-one { top: 15%; right: 24%; }
-.orbit-point-two { bottom: 24%; left: 16%; width: 8px; height: 8px; background: var(--sun); }
-.hero-art-caption { position: absolute; right: 0; bottom: 11%; left: 0; display: flex; align-items: center; gap: 14px; padding-inline: 10%; }
-.caption-rule { width: 23px; height: 1px; background: var(--clay); }
-.hero-art-caption strong, .hero-art-caption small { display: block; }
-.hero-art-caption strong { font-family: Georgia, serif; font-size: 15px; font-weight: 400; }
-.hero-art-caption small { margin-top: 4px; color: var(--muted); font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; }
-.caption-mark { margin-left: auto; color: var(--clay); font-size: 23px; }
-.hero-serial { position: absolute; right: 19px; bottom: 20px; color: var(--ink-soft); font-size: 8px; font-weight: 700; letter-spacing: 0.14em; }
+.hero-art { position: relative; width: 100%; max-width: 470px; aspect-ratio: 1; margin: 0; justify-self: end; overflow: hidden; border: 1px solid var(--line); background: var(--ink); box-shadow: 0 24px 60px rgba(23, 61, 53, 0.14); }
+.hero-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .scroll-cue { position: absolute; bottom: 30px; left: 0; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; }
 .scroll-line { width: 38px; height: 1px; background: var(--clay); }
 
@@ -329,8 +312,6 @@ h1 em, h2 em { color: var(--clay); font-family: Georgia, "Times New Roman", seri
   .hero { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(270px, 0.78fr); gap: 38px; padding-top: 70px; padding-bottom: 105px; }
   .hero h1 { font-size: clamp(50px, 7vw, 72px); }
   .hero-art { max-width: 360px; }
-  .hero-monogram { width: 120px; height: 120px; font-size: 64px; }
-  .hero-monogram i { font-size: 51px; }
   .hero-footnote { margin-top: 40px; }
   .section-title-row { align-items: start; flex-direction: column; gap: 20px; }
   .section-note { max-width: 480px; margin-right: 0; }
@@ -358,11 +339,7 @@ h1 em, h2 em { color: var(--clay); font-family: Georgia, "Times New Roman", seri
   .hero-copy { padding-block: 0; }
   .hero h1 { margin-top: 24px; font-size: clamp(52px, 12vw, 78px); }
   .hero-intro { max-width: 510px; }
-  .hero-art { width: min(100%, 420px); max-width: none; aspect-ratio: 1.12; justify-self: center; }
-  .orbit-outer { width: 72%; }
-  .orbit-middle { width: 54%; }
-  .orbit-inner { width: 38%; }
-  .hero-art-caption { bottom: 8%; }
+  .hero-art { width: min(100%, 420px); max-width: none; aspect-ratio: 1; justify-self: center; }
   .scroll-cue { bottom: 29px; }
   .section { padding-top: 85px; padding-bottom: 90px; }
   .section-label { margin-bottom: 46px; }
@@ -393,9 +370,7 @@ h1 em, h2 em { color: var(--clay); font-family: Georgia, "Times New Roman", seri
   .hero-actions { gap: 16px; }
   .button { min-height: 46px; padding-inline: 14px; font-size: 10px; }
   .text-link { font-size: 10px; }
-  .hero-art { aspect-ratio: 0.98; }
-  .hero-monogram { width: 110px; height: 110px; font-size: 60px; }
-  .hero-monogram i { font-size: 48px; }
+  .hero-art { aspect-ratio: 1; }
   .ticker-track { min-height: 53px; gap: 22px; font-size: 13px; }
   .section-title-row h2, .education-grid h2, .contact-copy h2 { font-size: 47px; }
   .projects-grid { grid-template-columns: 1fr; }
