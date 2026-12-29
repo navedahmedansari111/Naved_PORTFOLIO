@@ -40,7 +40,7 @@ export const portfolio = {
   ],
   services: [
     {
-      title: "Custom websites",
+      title: "Custom business websites",
       description:
         "Responsive business and portfolio websites with clear content, thoughtful interfaces, and a straightforward path for visitors to get in touch.",
     },
