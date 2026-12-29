@@ -74,20 +74,24 @@ function seoPlugin(siteUrl) {
     name: "portfolio-seo",
     transformIndexHtml: {
       order: "post",
-      handler() {
-        if (!siteUrl) return [];
+      handler(html) {
+        if (!siteUrl) return html;
 
+        const ogImageUrl = `${siteUrl}/og-image.png`;
         const structuredData = JSON.stringify(createStructuredData(siteUrl)).replace(/</g, "\\u003c");
-        return [
-          { tag: "link", attrs: { rel: "canonical", href: `${siteUrl}/` }, injectTo: "head" },
-          { tag: "meta", attrs: { property: "og:url", content: `${siteUrl}/` }, injectTo: "head" },
-          {
-            tag: "script",
-            attrs: { type: "application/ld+json" },
-            children: structuredData,
-            injectTo: "head",
-          },
-        ];
+        return {
+          html: html.replaceAll('content="/og-image.png"', `content="${ogImageUrl}"`),
+          tags: [
+            { tag: "link", attrs: { rel: "canonical", href: `${siteUrl}/` }, injectTo: "head" },
+            { tag: "meta", attrs: { property: "og:url", content: `${siteUrl}/` }, injectTo: "head" },
+            {
+              tag: "script",
+              attrs: { type: "application/ld+json" },
+              children: structuredData,
+              injectTo: "head",
+            },
+          ],
+        };
       },
     },
     generateBundle() {

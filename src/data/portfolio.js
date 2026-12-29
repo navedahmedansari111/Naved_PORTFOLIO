@@ -29,7 +29,7 @@ export const portfolio = {
   experience: [
     {
       company: "Saify Technologies",
-      title: "Full Stack Developer (Vibe Coding)",
+      title: "Full Stack Developer",
       details: [],
     },
     {
@@ -89,6 +89,11 @@ export const portfolio = {
       course: "Bachelor of Computer Science",
       year: "2024",
       school: "Royal Institute of Management and Advanced Studies, Ratlam",
+    },
+    {
+      course: "Diploma in Computer Application (DCA)",
+      year: "2021",
+      school: "",
     },
     {
       course: "Higher Secondary (12th)",

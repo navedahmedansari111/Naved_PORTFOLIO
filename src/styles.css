@@ -258,6 +258,7 @@ h1 em, h2 em { color: var(--clay); font-family: Georgia, "Times New Roman", seri
 .education-item { display: grid; grid-template-columns: 56px 1fr 25px; gap: 18px; padding: 18px 5px; border-bottom: 1px solid var(--line); }
 .education-year { padding-top: 3px; color: var(--clay); font-family: Georgia, serif; font-size: 15px; font-style: italic; }
 .education-item h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: -0.025em; }
+.education-item h3:last-child { margin-bottom: 0; }
 .education-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .education-mark { justify-self: end; color: var(--clay); font-size: 16px; }
 
