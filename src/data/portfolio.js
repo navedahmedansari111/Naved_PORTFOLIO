@@ -8,6 +8,7 @@ export const portfolio = {
   phoneLink: "+919691298106",
   linkedIn: "https://www.linkedin.com/in/naved-ahmed-ansari/",
   github: "https://github.com/navedahmedansari111",
+  resume: "/NavedIT.pdf",
   intro:
     "I build custom websites, React and MERN web apps, and business software that is useful to people and easy to maintain. From the interface to the API and database, I keep the work clear and practical.",
   summary:

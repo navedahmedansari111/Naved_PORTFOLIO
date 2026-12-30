@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "../components/Icons.jsx";
 import { SectionLabel, SectionTitle } from "../components/SectionHeading.jsx";
 import { portfolio } from "../data/portfolio.js";
 
@@ -19,7 +18,6 @@ export default function ExperienceSection() {
                 <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
               )}
             </div>
-            <span className="experience-arrow" aria-hidden="true"><ArrowUpRight /></span>
           </article>
         ))}
       </div>

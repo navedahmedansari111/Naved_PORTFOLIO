@@ -1,4 +1,4 @@
-import { ArrowRight } from "../components/Icons.jsx";
+import { ArrowRight, DownloadIcon } from "../components/Icons.jsx";
 import { portfolio } from "../data/portfolio.js";
 
 export default function HeroSection() {
@@ -13,6 +13,13 @@ export default function HeroSection() {
         <p className="hero-intro">{portfolio.intro}</p>
         <div className="hero-actions flex items-center gap-2">
           <a className="button button-primary" href="#projects">See selected work <ArrowRight /></a>
+          <a
+            className="button button-secondary"
+            href={portfolio.resume}
+            download="Naved-Ahmed-Ansari-Resume.pdf"
+          >
+            Download resume <DownloadIcon />
+          </a>
           <a className="text-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
         <div className="hero-footnote"><span>01</span> Design-minded development, from first screen to API.</div>

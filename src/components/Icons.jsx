@@ -96,3 +96,21 @@ export function CheckIcon() {
     </svg>
   );
 }
+
+export function DownloadIcon({ size = 16 }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M10 3.5v9M6.5 9 10 12.5 13.5 9M4 16h12" />
+    </svg>
+  );
+}

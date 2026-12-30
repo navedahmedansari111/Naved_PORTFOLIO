@@ -16,7 +16,6 @@ export default function EducationSection() {
             <article className="education-item" data-reveal key={item.course}>
               <span className="education-year">{item.year}</span>
               <div><h3>{item.course}</h3>{item.school && <p>{item.school}</p>}</div>
-              <span className="education-mark" aria-hidden="true">↗</span>
             </article>
           ))}
         </div>
