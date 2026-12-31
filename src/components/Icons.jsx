@@ -89,14 +89,6 @@ export function MoonIcon() {
   );
 }
 
-export function CheckIcon() {
-  return (
-    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m4 10 4 4 8-8" />
-    </svg>
-  );
-}
-
 export function DownloadIcon({ size = 16 }) {
   return (
     <svg

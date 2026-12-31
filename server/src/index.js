@@ -148,8 +148,8 @@ const server = app.listen(port, host, () => {
   console.info(`[server] Listening on http://${host}:${port}`);
 });
 
-async function shutDown() {
-  server.close(async () => {
+function shutDown() {
+  server.close(() => {
     process.exit(0);
   });
 }

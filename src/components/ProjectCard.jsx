@@ -42,16 +42,7 @@ function ProjectArtwork({ variant }) {
     );
   }
 
-  return (
-    <div className="artwork artwork-portfolio" aria-hidden="true">
-      <span className="folio-frame" />
-      <span className="folio-sun" />
-      <span className="folio-copy"><i /><i /><i /></span>
-      <span className="folio-leaf folio-leaf-a" />
-      <span className="folio-leaf folio-leaf-b" />
-      <span className="folio-stamp">N<span>.</span></span>
-    </div>
-  );
+  return null;
 }
 
 export default function ProjectCard({ project }) {
