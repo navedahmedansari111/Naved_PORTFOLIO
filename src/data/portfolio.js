@@ -94,7 +94,7 @@ export const portfolio = {
     {
       course: "Diploma in Computer Application (DCA)",
       year: "2021",
-      school: "",
+      school: "Information Technology Development Center",
     },
     {
       course: "Higher Secondary (12th)",
