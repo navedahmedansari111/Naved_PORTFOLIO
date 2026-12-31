@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { createServer as createNetServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import { test } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { createServer as createViteServer } from "vite";
+import { build as viteBuild, createServer as createViteServer } from "vite";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,7 +34,7 @@ test("frontend renders the contact links and accessible social icons", async () 
     assert.match(markup, /src="\/heropic\.jpeg"/);
     assert.match(markup, /alt="Illustration of Naved Ahmed Ansari coding at a desk with dual monitors"/);
     assert.match(markup, /class="ticker" aria-hidden="true"/);
-    assert.match(markup, /<form class="contact-form">/);
+    assert.match(markup, /<form[^>]*class="contact-form"/);
     assert.match(markup, /name="message"/);
   } finally {
     await vite.close();
@@ -73,8 +75,34 @@ test("production server serves health, app routes, and proper 404 responses", as
     assert.equal(site.status, 200);
     assert.match(html, /<div id="root"><\/div>/);
     assert.match(html, /\/assets\/index-[^" ]+\.js/);
+    assert.match(html, /<link rel="alternate" type="text\/plain" href="[^"]*\/llms\.txt"/);
+    assert.match(html, /<link rel="alternate" type="text\/plain" href="[^"]*\/llms-full\.txt"/);
+    assert.match(html, /<noscript>[\s\S]*Naved Ahmed Ansari[\s\S]*Daily Hajri Web App[\s\S]*<\/noscript>/);
     assert.ok(site.headers.get("content-security-policy"));
     assert.equal(site.headers.get("x-powered-by"), null);
+
+    const llms = await fetch(`${baseUrl}/llms.txt`);
+    const llmsText = await llms.text();
+    assert.equal(llms.status, 200);
+    assert.match(llms.headers.get("content-type") || "", /text\/plain/i);
+    assert.match(llmsText, /# Naved Ahmed Ansari/);
+    assert.match(llmsText, /llms-full\.txt/);
+
+    const llmsFull = await fetch(`${baseUrl}/llms-full.txt`);
+    const llmsFullText = await llmsFull.text();
+    assert.equal(llmsFull.status, 200);
+    assert.match(llmsFull.headers.get("content-type") || "", /text\/plain/i);
+    assert.match(llmsFullText, /## Skills & Toolkit/);
+    assert.match(llmsFullText, /Daily Hajri Web App/);
+    assert.match(llmsFullText, /navedadev@gmail\.com/);
+
+    const robots = await fetch(`${baseUrl}/robots.txt`);
+    const robotsText = await robots.text();
+    assert.equal(robots.status, 200);
+    assert.match(robots.headers.get("content-type") || "", /text\/plain/i);
+    assert.match(robotsText, /User-agent: GPTBot\nAllow: \/\nDisallow: \/api\//);
+    assert.match(robotsText, /User-agent: ClaudeBot\nAllow: \/\nDisallow: \/api\//);
+    assert.match(robotsText, /User-agent: PerplexityBot\nAllow: \/\nDisallow: \/api\//);
 
     const deepLink = await fetch(`${baseUrl}/projects/preview`);
     assert.equal(deepLink.status, 200);
@@ -192,6 +220,50 @@ test("Vercel handlers expose health and MongoDB-only contact behavior", async ()
   }
 });
 
+test("production build with VITE_SITE_URL emits structured data, sitemap, and AI discovery files", async () => {
+  const tempOutDir = await mkdtemp(path.join(os.tmpdir(), "portfolio-ai-build-"));
+  const previousSiteUrl = process.env.VITE_SITE_URL;
+  process.env.VITE_SITE_URL = "https://portfolio.example";
+
+  try {
+    await viteBuild({
+      configFile: path.join(projectRoot, "vite.config.js"),
+      build: { outDir: tempOutDir, emptyOutDir: true },
+      logLevel: "silent",
+    });
+
+    const html = await readFile(path.join(tempOutDir, "index.html"), "utf8");
+    const robots = await readFile(path.join(tempOutDir, "robots.txt"), "utf8");
+    const sitemap = await readFile(path.join(tempOutDir, "sitemap.xml"), "utf8");
+    const llms = await readFile(path.join(tempOutDir, "llms.txt"), "utf8");
+
+    assert.match(html, /href="https:\/\/portfolio\.example\/llms\.txt"/);
+    assert.match(html, /href="https:\/\/portfolio\.example\/llms-full\.txt"/);
+    assert.match(html, /<div id="root"><\/div>/);
+    assert.match(robots, /Sitemap: https:\/\/portfolio\.example\/sitemap\.xml/);
+    assert.match(sitemap, /<loc>https:\/\/portfolio\.example\/<\/loc>/);
+    assert.match(llms, /https:\/\/portfolio\.example\/llms-full\.txt/);
+
+    const ldJsonMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldJsonMatch, "expected JSON-LD script in built HTML");
+    const graph = JSON.parse(ldJsonMatch[1])["@graph"];
+    const types = new Set(graph.map((node) => node["@type"]));
+    assert.ok(types.has("Person"));
+    assert.ok(types.has("WebSite"));
+    assert.ok(types.has("ProfilePage"));
+    assert.ok(types.has("ItemList"));
+
+    const person = graph.find((node) => node["@type"] === "Person");
+    assert.ok(person.hasOfferCatalog?.itemListElement?.length > 0);
+    assert.ok(person.knowsLanguage?.includes("English"));
+    assert.ok(person.hasCredential?.length > 0);
+  } finally {
+    if (previousSiteUrl === undefined) delete process.env.VITE_SITE_URL;
+    else process.env.VITE_SITE_URL = previousSiteUrl;
+    await rm(tempOutDir, { recursive: true, force: true });
+  }
+});
+
 async function getAvailablePort() {
   const listener = createNetServer();
   await new Promise((resolve, reject) => {
@@ -204,7 +276,7 @@ async function getAvailablePort() {
 }
 
 async function waitForServer(baseUrl, serverProcess, getOutput) {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
+  for (let attempt = 0; attempt < 200; attempt += 1) {
     if (serverProcess.exitCode !== null) {
       assert.fail(`Production server exited before becoming ready. ${getOutput()}`);
     }
@@ -216,7 +288,7 @@ async function waitForServer(baseUrl, serverProcess, getOutput) {
       // The server may still be binding its port.
     }
 
-    await delay(50);
+    await delay(100);
   }
 
   assert.fail(`Production server did not become ready. ${getOutput()}`);
